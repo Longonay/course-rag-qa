@@ -4,7 +4,7 @@
 把自己的笔记放进 data/ 目录（.md/.txt），重启即纳入知识库。
 """
 import glob, json, os
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 from src.retriever import chunk_text, TfidfRetriever
 
@@ -41,4 +41,4 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print(f"已启动，端口 8002，知识库片段 {len(chunks)} 个")
-    HTTPServer(("0.0.0.0", 8002), H).serve_forever()
+    ThreadingHTTPServer(("0.0.0.0", 8002), H).serve_forever()
